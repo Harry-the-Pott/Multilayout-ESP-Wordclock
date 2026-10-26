@@ -34,7 +34,7 @@
 // #define DEFAULT_LAYOUT Ger10x11
 // 10 rows, 11 LEDs per row + 4 LEDs for minutes
 //
-#define DEFAULT_LAYOUT Ger10x11Alternative
+#define DEFAULT_LAYOUT Ger16x8
 // 10 rows, each 11 LED's per row + 4 LED's for minutes, with modified
 // layout for extra words in the matrix from the Github user @dbambus
 //
@@ -220,7 +220,7 @@
 #define DEFAULT_LEDTYPE Grb
 #define WHITE_LEDTYPE WhiteType::NeutralWhite
 #define DEFAULT_HUE 120
-#define DEFAULT_BRIGHTNESS 100
+#define DEFAULT_BRIGHTNESS 10
 
 //--------------------------------------------------------------------------
 // Define Build Type

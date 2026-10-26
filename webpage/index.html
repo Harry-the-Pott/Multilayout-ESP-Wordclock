@@ -807,30 +807,33 @@
                         <fieldset>
                             <legend data-i18next="settings.hardware-pins.help"></legend>
                             <div class="pure-control-group">
+                                <label for="show-disabled-pins" data-i18next="settings.hardware-pins.show-disabled"></label><input id="show-disabled-pins" type="checkbox">
+                            </div>
+                            <div class="pure-control-group">
                                 <label for="led-pin" data-i18next="settings.hardware-pins.led-pin"></label><input id="led-pin" type="number" min="0" max="39" step="1" required>
                             </div>
-                            <div class="pure-control-group">
+                            <div id="power-button-pin-group" class="pure-control-group">
                                 <label for="power-button-pin" data-i18next="settings.hardware-pins.power-button"></label><input id="power-button-pin" type="number" min="0" max="255" step="1" required>
                             </div>
-                            <div class="pure-control-group">
+                            <div id="mode-button-pin-group" class="pure-control-group">
                                 <label for="mode-button-pin" data-i18next="settings.hardware-pins.mode-button"></label><input id="mode-button-pin" type="number" min="0" max="255" step="1" required>
                             </div>
-                            <div class="pure-control-group">
+                            <div id="speed-button-pin-group" class="pure-control-group">
                                 <label for="speed-button-pin" data-i18next="settings.hardware-pins.speed-button"></label><input id="speed-button-pin" type="number" min="0" max="255" step="1" required>
                             </div>
-                            <div class="pure-control-group">
+                            <div id="i2c-sda-pin-group" class="pure-control-group">
                                 <label for="i2c-sda-pin" data-i18next="settings.hardware-pins.i2c-sda"></label><input id="i2c-sda-pin" type="number" min="0" max="255" step="1" required>
                             </div>
-                            <div class="pure-control-group">
+                            <div id="i2c-scl-pin-group" class="pure-control-group">
                                 <label for="i2c-scl-pin" data-i18next="settings.hardware-pins.i2c-scl"></label><input id="i2c-scl-pin" type="number" min="0" max="255" step="1" required>
                             </div>
                             <div class="pure-controls">
                                 <button id="hardware-pins-button" type="button" class="pure-button" data-i18next="settings.hardware-pins.save"></button>
                             </div>
-                            <div class="pure-controls">
+                            <div id="i2c-scan-controls" class="pure-controls">
                                 <button id="i2c-scan-button" type="button" class="pure-button" data-i18next="settings.hardware-pins.i2c-scan"></button>
                             </div>
-                            <div class="pure-control-group i2c-scan-result-group">
+                            <div id="i2c-scan-result-group" class="pure-control-group i2c-scan-result-group">
                                 <label for="i2c-scan-result" data-i18next="settings.hardware-pins.i2c-result"></label><input id="i2c-scan-result" type="text" readonly>
                             </div>
                         </fieldset>

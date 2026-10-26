@@ -219,6 +219,30 @@ function enableSpecific(cls, enbl) {
 	}
 }
 
+function updateHardwarePinVisibility() {
+	const showDisabled = document.getElementById("show-disabled-pins").checked;
+	const pinGroups = [
+		["power-button-pin", "power-button-pin-group"],
+		["mode-button-pin", "mode-button-pin-group"],
+		["speed-button-pin", "speed-button-pin-group"],
+		["i2c-sda-pin", "i2c-sda-pin-group"],
+		["i2c-scl-pin", "i2c-scl-pin-group"]
+	];
+
+	pinGroups.forEach(([inputId, groupId]) => {
+		const input = document.getElementById(inputId);
+		document.getElementById(groupId).style.display =
+			!showDisabled && input.value === "255" ? "none" : "";
+	});
+
+	const i2cDisabled = document.getElementById("i2c-sda-pin").value === "255" &&
+		document.getElementById("i2c-scl-pin").value === "255";
+	document.getElementById("i2c-scan-controls").style.display =
+		!showDisabled && i2cDisabled ? "none" : "";
+	document.getElementById("i2c-scan-result-group").style.display =
+		!showDisabled && i2cDisabled ? "none" : "";
+}
+
 function updateMinuteOptions(supportedMinuteVariants) {
 	const selectobject = document.getElementById("show-minutes");
 	if (!selectobject || supportedMinuteVariants === undefined) return;
@@ -385,6 +409,7 @@ function initWebsocket() {
 				document.getElementById("speed-button-pin").value = data.speedButtonPin;
 				document.getElementById("i2c-sda-pin").value = data.i2cSdaPin;
 				document.getElementById("i2c-scl-pin").value = data.i2cSclPin;
+				updateHardwarePinVisibility();
 
 				document.getElementById("boot-show-led-blink").checked = data.bootLedBlink;
 				document.getElementById("boot-show-led-sweep").checked = data.bootLedSweep;
@@ -1224,6 +1249,17 @@ document.addEventListener("DOMContentLoaded", function() {
 	}
 
 	const hardwarePinsBtn = document.getElementById("hardware-pins-button");
+	document.getElementById("show-disabled-pins").addEventListener("change", updateHardwarePinVisibility);
+	[
+		"power-button-pin",
+		"mode-button-pin",
+		"speed-button-pin",
+		"i2c-sda-pin",
+		"i2c-scl-pin"
+	].forEach(id => {
+		document.getElementById(id).addEventListener("input", updateHardwarePinVisibility);
+	});
+
 	if (hardwarePinsBtn) {
 		hardwarePinsBtn.addEventListener("click", function() {
 			const pinInputs = [

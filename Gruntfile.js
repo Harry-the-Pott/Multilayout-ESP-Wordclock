@@ -112,11 +112,19 @@ module.exports = function(grunt) {
 
 							const defaultLayout = (config.match(/^#define\s+DEFAULT_LAYOUT\s+(\w+)/m) || [])[1];
 							const entry = /X\(\s*(\w+)\s*,\s*(\d+)\s*,\s*\w+\s*,\s*"([\w-]+)"\s*\)/g;
+							const visibleLayouts = new Set([
+								"Ger16x8VertCorner",
+								"Ger16x8VertNum",
+								"Ger16x18"
+							]);
 
 							let options = [];
 							let match;
 							while ((match = entry.exec(header)) !== null) {
 								const [, name, id, key] = match;
+								if (!visibleLayouts.has(name)) {
+									continue;
+								}
 								const selected = name === defaultLayout ? " selected" : "";
 								options.push("<option value=\"" + id + "\" data-i18next=\"view.front." + key + "\"" + selected + "></option>");
 							}
