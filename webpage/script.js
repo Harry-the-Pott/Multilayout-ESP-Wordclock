@@ -215,12 +215,36 @@ function applyColorizeMode() {
 function enableSpecific(cls, enbl) {
 	let items = document.getElementsByClassName(cls);
 	for (const item of items) {
-		item.style.display = enbl ? "" : "none";
+		item.style.display = enbl && (!item.classList.contains("developer-option") || developerOptionsEnabled()) ? "" : "none";
+	}
+}
+
+function developerOptionsEnabled() {
+	return document.getElementById("developer-options").checked;
+}
+
+function updateDeveloperOptionsVisibility() {
+	const enabled = developerOptionsEnabled();
+	const colorType = Number(document.getElementById("colortype").value);
+	document.querySelectorAll(".developer-option").forEach(item => {
+		const supported = !item.classList.contains("specific-colortype-4") || colorType === 5;
+		item.style.display = enabled && supported ? "" : "none";
+	});
+	updateClockTypeOptions();
+	updateHardwarePinVisibility();
+}
+
+function updateClockTypeOptions() {
+	const select = document.getElementById("front-layout");
+	const selectedValue = select.value;
+	for (const option of select.options) {
+		option.hidden = option.classList.contains("developer-clock-type") &&
+			!developerOptionsEnabled() && option.value !== selectedValue;
 	}
 }
 
 function updateHardwarePinVisibility() {
-	const showDisabled = document.getElementById("show-disabled-pins").checked;
+	const showDisabled = developerOptionsEnabled();
 	const pinGroups = [
 		["power-button-pin", "power-button-pin-group"],
 		["mode-button-pin", "mode-button-pin-group"],
@@ -409,7 +433,7 @@ function initWebsocket() {
 				document.getElementById("speed-button-pin").value = data.speedButtonPin;
 				document.getElementById("i2c-sda-pin").value = data.i2cSdaPin;
 				document.getElementById("i2c-scl-pin").value = data.i2cSclPin;
-				updateHardwarePinVisibility();
+				updateDeveloperOptionsVisibility();
 
 				document.getElementById("boot-show-led-blink").checked = data.bootLedBlink;
 				document.getElementById("boot-show-led-sweep").checked = data.bootLedSweep;
@@ -859,6 +883,7 @@ document.addEventListener("DOMContentLoaded", function() {
 	initConfigValues();
 	setSliders();
 	setElementsForFunctionsMenu();
+	updateDeveloperOptionsVisibility();
 	limitTextFieldInputs();
 	initWebsocket();
 	setColors();
@@ -1249,7 +1274,7 @@ document.addEventListener("DOMContentLoaded", function() {
 	}
 
 	const hardwarePinsBtn = document.getElementById("hardware-pins-button");
-	document.getElementById("show-disabled-pins").addEventListener("change", updateHardwarePinVisibility);
+	document.getElementById("developer-options").addEventListener("change", updateDeveloperOptionsVisibility);
 	[
 		"power-button-pin",
 		"mode-button-pin",

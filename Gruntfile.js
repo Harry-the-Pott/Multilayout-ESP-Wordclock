@@ -122,11 +122,10 @@ module.exports = function(grunt) {
 							let match;
 							while ((match = entry.exec(header)) !== null) {
 								const [, name, id, key] = match;
-								if (!visibleLayouts.has(name)) {
-									continue;
-								}
+								const developerOnly = !visibleLayouts.has(name);
 								const selected = name === defaultLayout ? " selected" : "";
-								options.push("<option value=\"" + id + "\" data-i18next=\"view.front." + key + "\"" + selected + "></option>");
+								const developerClass = developerOnly ? " class=\"developer-clock-type\"" : "";
+								options.push("<option value=\"" + id + "\"" + developerClass + " data-i18next=\"view.front." + key + "\"" + selected + "></option>");
 							}
 
 							if (options.length === 0) {

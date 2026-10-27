@@ -759,7 +759,7 @@ void setup() {
     //-------------------------------------
 
     if (G.bootShowWifi) {
-        led.setBitmapSymbol(WLAN100, HsbColor(0.66f, 1.0f, 0.2f));
+        led.setBitmapSymbol(WLAN100, HsbColor(0.66f, 1.0f, 0.05f));
     }
     network.setup(G.hostname);
 #if WIFI_VERBOSE
