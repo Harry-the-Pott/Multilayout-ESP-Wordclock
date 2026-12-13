@@ -205,6 +205,14 @@ public:
             setFrontMatrixWord(0, 0, 0);
             break;
 
+        case FrontWord::YOGATIME:
+            setFrontMatrixWord(7, 1, 4);
+            setFrontMatrixWord(7, 6, 9);
+            break;
+
+         case FrontWord::NINA:
+            setFrontMatrixWord(7, 11, 14);
+            break;
         default:
             break;
         };

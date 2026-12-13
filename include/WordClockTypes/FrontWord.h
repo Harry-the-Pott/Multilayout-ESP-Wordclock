@@ -139,6 +139,9 @@ enum class FrontWord {
     w_dreissig,
     w_grad,
 
+    YOGATIME,
+    NINA,
+
     plus,
     happy_birthday
 };

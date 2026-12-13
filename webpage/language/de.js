@@ -38,6 +38,12 @@ let TRANSLATION_DE_DE = {
 	},
 	"functions": {
 		"h1": "Funktionen",
+		"word-events": {
+			"h2": "Spezialanzeigen",
+			"help": "Die Anzeige läuft für eine Stunde.",
+			"nina-yoga": "Es ist Nina Yoga Time",
+			"yoga": "Es ist Yoga Time"
+		},
 		"color": {
 			"foreground": "Vordergrund",
 			"background": "Hintergrund",

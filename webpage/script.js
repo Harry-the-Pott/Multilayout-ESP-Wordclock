@@ -76,6 +76,8 @@ const CMD = {
 	SET_COLORIZE: 109,
 	SET_SECONDS_FRAME: 110,
 	SET_FIRE: 111,
+	SET_NINA_YOGA_TIME: 112,
+	SET_YOGA_TIME: 113,
 	SPEED: 152,
 
 	// Requests
@@ -1421,6 +1423,22 @@ document.addEventListener("DOMContentLoaded", function() {
 				payload += getPaddedString(document.getElementById(`birthdays-date${i}`).value, 5);
 			}
 			sendCmd(CMD.SET_BIRTHDAYS, payload);
+		});
+	}
+
+	const ninaYogaTimeBtn = document.getElementById("nina-yoga-time-button");
+	if (ninaYogaTimeBtn) {
+		ninaYogaTimeBtn.addEventListener("click", function() {
+			sendCmd(CMD.SET_NINA_YOGA_TIME);
+			debugMessage("Nina Yoga Time started for one hour");
+		});
+	}
+
+	const yogaTimeBtn = document.getElementById("yoga-time-button");
+	if (yogaTimeBtn) {
+		yogaTimeBtn.addEventListener("click", function() {
+			sendCmd(CMD.SET_YOGA_TIME);
+			debugMessage("Yoga Time started for one hour");
 		});
 	}
 

@@ -204,6 +204,12 @@ enum class WordclockChanges : uint8_t {
     Words,
 };
 
+enum class ManualWordEvent : uint8_t {
+    None = 0,
+    NinaYogaTime = 1,
+    YogaTime = 2,
+};
+
 enum class ItIsVariant : uint8_t {
     Permanent = 0,
     Quarterly = 1,
@@ -305,6 +311,8 @@ struct GLOBAL {
     uint8_t fireCooling;
     uint8_t fireSparking;
     uint8_t minuteLedCount;
+    ManualWordEvent manualWordEvent;
+    uint8_t manualWordEventMinutes;
 };
 extern GLOBAL G;
 
@@ -432,6 +440,8 @@ enum CommandWords : uint8_t {
     COMMAND_SET_COLORIZE = 109,
     COMMAND_SET_SECONDS_FRAME = 110,
     COMMAND_SET_FIRE = 111,
+    COMMAND_SET_NINA_YOGA_TIME = 112,
+    COMMAND_SET_YOGA_TIME = 113,
 
     COMMAND_SPEED = 152,
 

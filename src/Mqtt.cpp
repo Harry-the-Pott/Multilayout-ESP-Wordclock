@@ -556,6 +556,8 @@ void Mqtt::init() {
     mqttClient.subscribe(topic("transition_type/set").c_str());
     mqttClient.subscribe(topic("transition_colorize/set").c_str());
     mqttClient.subscribe(topic("transition_duration/set").c_str());
+    mqttClient.subscribe(topic("nina_yoga_time/set").c_str());
+    mqttClient.subscribe(topic("yoga_time/set").c_str());
 
     Serial.println("MQTT Connected");
     sendDiscovery(); // Re-announce entities so they self-heal after a
@@ -771,6 +773,26 @@ void Mqtt::callback(char *receivedTopic, byte *payload, unsigned int length) {
         applyTransitionSelect("transition_duration", msg, TRANSITION_DURATION,
                               LABELED_VALUE_COUNT(TRANSITION_DURATION),
                               G.transitionDuration);
+        return;
+    }
+    if (topicStr == topic("nina_yoga_time/set")) {
+        if (strcmp(msg, "PRESS") == 0) {
+            G.manualWordEvent = ManualWordEvent::NinaYogaTime;
+            G.manualWordEventMinutes = 60;
+            G.prog = COMMAND_MODE_WORD_CLOCK;
+            G.progInit = true;
+            parametersChanged = true;
+        }
+        return;
+    }
+    if (topicStr == topic("yoga_time/set")) {
+        if (strcmp(msg, "PRESS") == 0) {
+            G.manualWordEvent = ManualWordEvent::YogaTime;
+            G.manualWordEventMinutes = 60;
+            G.prog = COMMAND_MODE_WORD_CLOCK;
+            G.progInit = true;
+            parametersChanged = true;
+        }
         return;
     }
     // Remaining command topics use JSON payloads.
@@ -1094,6 +1116,26 @@ void Mqtt::sendDiscovery() {
     addSelect(cmps, unique_id, "transition_duration", "Transition Duration",
               "mdi:timer-outline", TRANSITION_DURATION,
               LABELED_VALUE_COUNT(TRANSITION_DURATION));
+
+    // One-hour word events.
+    {
+        JsonObject ninaYoga = cmps.createNestedObject("nina_yoga_time");
+        ninaYoga["p"] = "button";
+        ninaYoga["uniq_id"] = unique_id + "_nina_yoga_time";
+        ninaYoga["name"] = "Nina Yoga Time";
+        ninaYoga["ic"] = "mdi:spa";
+        ninaYoga["cmd_t"] = base + "/nina_yoga_time/set";
+        ninaYoga["payload_press"] = "PRESS";
+    }
+    {
+        JsonObject yoga = cmps.createNestedObject("yoga_time");
+        yoga["p"] = "button";
+        yoga["uniq_id"] = unique_id + "_yoga_time";
+        yoga["name"] = "Yoga Time";
+        yoga["ic"] = "mdi:yoga";
+        yoga["cmd_t"] = base + "/yoga_time/set";
+        yoga["payload_press"] = "PRESS";
+    }
 
     // Diagnostic sensors, all read from the shared diagnostics topic.
     addDiagSensor(cmps, unique_id, "lux", "Illuminance", "illuminance", "lx",

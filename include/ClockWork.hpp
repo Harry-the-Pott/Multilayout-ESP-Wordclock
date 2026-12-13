@@ -1406,7 +1406,14 @@ void ClockWork::DetermineWhichItIsToShow(uint8_t hour, uint8_t min) {
 void ClockWork::calcClockface() {
     led.resetFrontMatrixBuffer();
 
-    if (_hour == 23 && _minute == 59 && _second >= 50) {
+    if (G.manualWordEvent == ManualWordEvent::NinaYogaTime) {
+        usedClockType->show(FrontWord::es_ist);
+        usedClockType->show(FrontWord::YOGATIME);
+        usedClockType->show(FrontWord::NINA);
+    } else if (G.manualWordEvent == ManualWordEvent::YogaTime) {
+        usedClockType->show(FrontWord::es_ist);
+        usedClockType->show(FrontWord::YOGATIME);
+    } else if (_hour == 23 && _minute == 59 && _second >= 50) {
         countdownToMidnight();
     } else {
         setClock();
@@ -1476,6 +1483,16 @@ void ClockWork::loop(struct tm &tm) {
     //------------------------------------------------
     if (lastMinute != _minute) {
         lastMinute = _minute;
+        if (G.manualWordEvent != ManualWordEvent::None) {
+            if (G.manualWordEventMinutes > 0) {
+                G.manualWordEventMinutes--;
+            }
+            if (G.manualWordEventMinutes == 0) {
+                G.manualWordEvent = ManualWordEvent::None;
+                G.progInit = true;
+                parametersChanged = true;
+            }
+        }
         if (colorChangedByWebsite) {
             eeprom::write();
             colorChangedByWebsite = false;
@@ -1840,6 +1857,22 @@ void ClockWork::loop(struct tm &tm) {
         }
         break;
     }
+
+    case COMMAND_SET_NINA_YOGA_TIME:
+        G.manualWordEvent = ManualWordEvent::NinaYogaTime;
+        G.manualWordEventMinutes = 60;
+        G.prog = COMMAND_MODE_WORD_CLOCK;
+        G.progInit = true;
+        parametersChanged = true;
+        break;
+
+    case COMMAND_SET_YOGA_TIME:
+        G.manualWordEvent = ManualWordEvent::YogaTime;
+        G.manualWordEventMinutes = 60;
+        G.prog = COMMAND_MODE_WORD_CLOCK;
+        G.progInit = true;
+        parametersChanged = true;
+        break;
 
     case COMMAND_SET_HOSTNAME: {
         Serial.print("Hostname: ");
