@@ -111,6 +111,10 @@ constexpr uint8_t EFFECT_SPEED_MIN = 1;
 constexpr uint8_t EFFECT_SPEED_MAX = 10;
 constexpr uint8_t EFFECT_SPEED_DEFAULT = 5;
 
+constexpr uint8_t MANUAL_WORD_EVENT_MINUTES_MIN = 1;
+constexpr uint8_t MANUAL_WORD_EVENT_MINUTES_MAX = 255;
+constexpr uint8_t MANUAL_WORD_EVENT_MINUTES_DEFAULT = 60;
+
 inline bool effectSpeedIsValid(uint32_t speed) {
     return (speed >= EFFECT_SPEED_MIN) && (speed <= EFFECT_SPEED_MAX);
 }

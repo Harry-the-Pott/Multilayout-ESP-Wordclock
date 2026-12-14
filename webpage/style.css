@@ -895,6 +895,27 @@ svg {
     margin-top: 6px;
 }
 
+.word-event-buttons {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 80px auto auto;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.word-event-buttons input[type="number"] {
+    width: 80px;
+}
+
+@media (width < 30em) {
+    .word-event-buttons {
+        grid-template-columns: minmax(0, 1fr) 80px auto;
+    }
+
+    .word-event-buttons .pure-button {
+        grid-column: 1 / -1;
+    }
+}
+
 @media (width < 30em) {
     .pure-form-aligned .pure-control-group {
         grid-template-columns: minmax(0, 1fr) auto;

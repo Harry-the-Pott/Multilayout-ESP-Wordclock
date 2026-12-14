@@ -1429,16 +1429,18 @@ document.addEventListener("DOMContentLoaded", function() {
 	const ninaYogaTimeBtn = document.getElementById("nina-yoga-time-button");
 	if (ninaYogaTimeBtn) {
 		ninaYogaTimeBtn.addEventListener("click", function() {
-			sendCmd(CMD.SET_NINA_YOGA_TIME);
-			debugMessage("Nina Yoga Time started for one hour");
+			const duration = Math.max(1, Math.min(255, parseInt(document.getElementById("nina-yoga-time-duration").value, 10) || 60));
+			sendCmd(CMD.SET_NINA_YOGA_TIME, nstr(duration));
+			debugMessage(`Nina Yoga Time started for ${duration} minutes`);
 		});
 	}
 
 	const yogaTimeBtn = document.getElementById("yoga-time-button");
 	if (yogaTimeBtn) {
 		yogaTimeBtn.addEventListener("click", function() {
-			sendCmd(CMD.SET_YOGA_TIME);
-			debugMessage("Yoga Time started for one hour");
+			const duration = Math.max(1, Math.min(255, parseInt(document.getElementById("yoga-time-duration").value, 10) || 60));
+			sendCmd(CMD.SET_YOGA_TIME, nstr(duration));
+			debugMessage(`Yoga Time started for ${duration} minutes`);
 		});
 	}
 

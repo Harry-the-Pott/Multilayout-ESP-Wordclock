@@ -778,20 +778,40 @@ void Mqtt::callback(char *receivedTopic, byte *payload, unsigned int length) {
     if (topicStr == topic("nina_yoga_time/set")) {
         if (strcmp(msg, "PRESS") == 0) {
             G.manualWordEvent = ManualWordEvent::NinaYogaTime;
-            G.manualWordEventMinutes = 60;
+            G.manualWordEventMinutes = MANUAL_WORD_EVENT_MINUTES_DEFAULT;
             G.prog = COMMAND_MODE_WORD_CLOCK;
             G.progInit = true;
             parametersChanged = true;
+        } else {
+            const uint32_t minutes = strtoul(msg, nullptr, 10);
+            if (minutes >= MANUAL_WORD_EVENT_MINUTES_MIN &&
+                minutes <= MANUAL_WORD_EVENT_MINUTES_MAX) {
+                G.manualWordEvent = ManualWordEvent::NinaYogaTime;
+                G.manualWordEventMinutes = static_cast<uint8_t>(minutes);
+                G.prog = COMMAND_MODE_WORD_CLOCK;
+                G.progInit = true;
+                parametersChanged = true;
+            }
         }
         return;
     }
     if (topicStr == topic("yoga_time/set")) {
         if (strcmp(msg, "PRESS") == 0) {
             G.manualWordEvent = ManualWordEvent::YogaTime;
-            G.manualWordEventMinutes = 60;
+            G.manualWordEventMinutes = MANUAL_WORD_EVENT_MINUTES_DEFAULT;
             G.prog = COMMAND_MODE_WORD_CLOCK;
             G.progInit = true;
             parametersChanged = true;
+        } else {
+            const uint32_t minutes = strtoul(msg, nullptr, 10);
+            if (minutes >= MANUAL_WORD_EVENT_MINUTES_MIN &&
+                minutes <= MANUAL_WORD_EVENT_MINUTES_MAX) {
+                G.manualWordEvent = ManualWordEvent::YogaTime;
+                G.manualWordEventMinutes = static_cast<uint8_t>(minutes);
+                G.prog = COMMAND_MODE_WORD_CLOCK;
+                G.progInit = true;
+                parametersChanged = true;
+            }
         }
         return;
     }
@@ -1117,7 +1137,7 @@ void Mqtt::sendDiscovery() {
               "mdi:timer-outline", TRANSITION_DURATION,
               LABELED_VALUE_COUNT(TRANSITION_DURATION));
 
-    // One-hour word events.
+    // Configurable-duration word events.
     {
         JsonObject ninaYoga = cmps.createNestedObject("nina_yoga_time");
         ninaYoga["p"] = "button";

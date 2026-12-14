@@ -1860,7 +1860,8 @@ void ClockWork::loop(struct tm &tm) {
 
     case COMMAND_SET_NINA_YOGA_TIME:
         G.manualWordEvent = ManualWordEvent::NinaYogaTime;
-        G.manualWordEventMinutes = 60;
+        G.manualWordEventMinutes = G.param1 ? G.param1 :
+            MANUAL_WORD_EVENT_MINUTES_DEFAULT;
         G.prog = COMMAND_MODE_WORD_CLOCK;
         G.progInit = true;
         parametersChanged = true;
@@ -1868,7 +1869,8 @@ void ClockWork::loop(struct tm &tm) {
 
     case COMMAND_SET_YOGA_TIME:
         G.manualWordEvent = ManualWordEvent::YogaTime;
-        G.manualWordEventMinutes = 60;
+        G.manualWordEventMinutes = G.param1 ? G.param1 :
+            MANUAL_WORD_EVENT_MINUTES_DEFAULT;
         G.prog = COMMAND_MODE_WORD_CLOCK;
         G.progInit = true;
         parametersChanged = true;

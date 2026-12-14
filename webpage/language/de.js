@@ -40,9 +40,11 @@ let TRANSLATION_DE_DE = {
 		"h1": "Funktionen",
 		"word-events": {
 			"h2": "Spezialanzeigen",
-			"help": "Die Anzeige läuft für eine Stunde.",
+			"help": "Die Anzeige läuft für die eingestellte Dauer.",
 			"nina-yoga": "Es ist Nina Yoga Time",
-			"yoga": "Es ist Yoga Time"
+			"yoga": "Es ist Yoga Time",
+			"minutes": "Minuten",
+			"start": "Start"
 		},
 		"color": {
 			"foreground": "Vordergrund",

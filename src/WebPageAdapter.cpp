@@ -388,6 +388,22 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t *payload,
 
             //------------------------------------------------------------------------------
 
+        case COMMAND_SET_NINA_YOGA_TIME:
+        case COMMAND_SET_YOGA_TIME: {
+            const uint32_t minutes = split(payload, length, 3);
+            if (minutes >= MANUAL_WORD_EVENT_MINUTES_MIN &&
+                minutes <= MANUAL_WORD_EVENT_MINUTES_MAX) {
+                G.param1 = static_cast<uint8_t>(minutes);
+            } else {
+                Serial.printf("Ignoring invalid word-event duration: %lu\n",
+                              static_cast<unsigned long>(minutes));
+                G.param1 = MANUAL_WORD_EVENT_MINUTES_DEFAULT;
+            }
+            break;
+        }
+
+            //------------------------------------------------------------------------------
+
         case COMMAND_SET_AUTO_BRIGHT: {
             G.autoBrightEnabled = split(payload, length, 3);
             G.autoBrightMin = clampToRange(split(payload, length, 6), 0, 100);
